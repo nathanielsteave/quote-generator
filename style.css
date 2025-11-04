@@ -1,0 +1,185 @@
+/* 1. Variabel CSS */
+:root {
+    /* Light Mode */
+    --bg-color: #f0f2f5;
+    --bg-gradient: radial-gradient(at 0% 0%, #dbe8ff 0px, transparent 50%),
+                   radial-gradient(at 95% 10% , #d8fff3 0px, transparent 50%);
+    --container-bg: rgba(255, 255, 255, 0.8);
+    --border-color: rgba(222, 226, 230, 0.7);
+    --text-color: #343a40;
+    --text-light: #6c757d;
+    --shadow-base: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --blur-strength: 12px;
+    --input-bg: rgba(0, 0, 0, 0.03);
+    --primary-color: #007aff;
+    --primary-disabled: #a0cffc;
+}
+body.dark-mode {
+    /* Dark Mode */
+    --bg-color: #1c1c1e;
+    --bg-gradient: radial-gradient(at 0% 0%, #3a3a5e 0px, transparent 50%),
+                   radial-gradient(at 95% 15% , #30544a 0px, transparent 50%);
+    --container-bg: rgba(28, 28, 30, 0.75);
+    --border-color: rgba(60, 60, 67, 0.7);
+    --text-color: #f2f2f7;
+    --text-light: #8e8e93;
+    --shadow-base: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --input-bg: rgba(255, 255, 255, 0.08);
+    --primary-color: #0a84ff;
+    --primary-disabled: #4a4a4c;
+}
+
+/* 2. Reset dasar dan gaya body */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 25px 15px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 3. Kontainer utama (Glassmorphism) */
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--container-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow-base);
+    padding: 35px;
+    backdrop-filter: blur(var(--blur-strength));
+    -webkit-backdrop-filter: blur(var(--blur-strength));
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    text-align: center;
+}
+
+/* 4. Tombol Dark Mode */
+#dark-mode-toggle {
+    position: absolute; top: 20px; right: 20px; z-index: 10;
+    width: 40px; height: 40px; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px; color: var(--text-color);
+    cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+#dark-mode-toggle:hover { background-color: var(--border-color); }
+
+/* 5. Header */
+header { margin-bottom: 30px; }
+header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+header p { font-size: 16px; color: var(--text-light); }
+
+/* 6. Area Tampilan Kutipan */
+.quote-display {
+    margin-bottom: 25px; 
+    position: relative;
+    padding: 0 30px; 
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.quote-icon {
+    position: absolute; font-size: 2rem;
+    color: var(--border-color); opacity: 0.8;
+}
+.fa-quote-left { top: 0; left: 0; }
+.fa-quote-right { bottom: 0; right: 0; }
+#quote-text {
+    font-size: 1.75rem; font-weight: 600;
+    font-style: italic; line-height: 1.5;
+    color: var(--text-color); margin: 0;
+    transition: opacity 0.3s ease;
+}
+#quote-author {
+    display: block; font-size: 1rem; font-weight: 500;
+    color: var(--text-light); margin-top: 20px;
+    font-style: normal;
+    transition: opacity 0.3s ease;
+}
+
+/* Loader CSS */
+.loader {
+    width: 30px;
+    height: 30px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none; /* Sembunyi by default */
+}
+/* State Loading */
+.quote-display.loading #quote-text,
+.quote-display.loading #quote-author {
+    opacity: 0.2; /* Buat teks jadi redup */
+}
+.quote-display.loading .loader {
+    display: block; /* Tampilkan loader */
+}
+
+/* 7. Tombol Aksi (Copy/Tweet) */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.action-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.action-btn:hover {
+    background-color: var(--border-color);
+    transform: translateY(-2px);
+}
+.action-btn:active {
+    transform: translateY(0);
+}
+
+/* 8. Tombol Aksi Utama */
+#new-quote-btn {
+    width: 100%; padding: 15px; border: none;
+    border-radius: 12px; background-color: var(--primary-color);
+    color: #fff; font-size: 17px; font-weight: 600;
+    font-family: 'Inter', sans-serif; cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+#new-quote-btn:hover { filter: brightness(1.1); }
+#new-quote-btn:active { transform: translateY(1px); }
+#new-quote-btn:disabled {
+    background-color: var(--primary-disabled);
+    cursor: not-allowed;
+    filter: none;
+}
+body.dark-mode #new-quote-btn:disabled {
+    color: var(--text-light);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
